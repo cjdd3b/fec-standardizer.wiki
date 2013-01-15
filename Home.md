@@ -56,3 +56,8 @@ To make that judgment, we're going to enlist the help of five common algorithms 
 </table>
 
 Most of the classifiers performed comparably, which given the straightforwardness of this task isn't particularly surprising. In situations like these, I have a bias toward the approach that is simplest and easiest to explain -- in this case, decision trees or logistic regression. Seeing as how decision trees (just barely) had higher performance, we'll go with that to start.
+
+## Dealing with unhelpful features
+
+Now that we've chosen our classifier, we can go back and refine our process a little bit. In testing, we used all of the 15 features we developed to train and test our decision tree -- and it did pretty well. But some features are more useful than others.
+
