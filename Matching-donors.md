@@ -69,4 +69,4 @@ Whoa. It's pretty clear features 9 and 11 are supplying the bulk of the predicti
 
 Zero-valued features can usually be removed, and doing so can be a good way to optimize your code -- particularly if those features are expensive to calculate. In this case, they aren't doing any harm, so we'll leave them in for simplicity's sake.
 
-## Taking advantage of match probabilities
+## A quick word about match probabilities
