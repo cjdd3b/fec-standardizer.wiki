@@ -68,3 +68,9 @@ Whoa. It's pretty clear features 9 and 11 are supplying the bulk of the predicti
 Zero-valued features can usually be removed, and doing so can be a good way to optimize your code -- particularly if those features are expensive to calculate. In this case, they aren't doing any harm, so we'll leave them in for simplicity's sake.
 
 ## A quick word about probabilistic matching
+
+Most of the classifiers built into scikit-learn, including the decision tree we're using, have the ability to return their classification results with some sort of probability attached. In other words, instead of saying two contributions are from the same donor, they can say there's effectively a 90 percent chance that's the case. This is a hugely powerful tool for us because it allows us to handle different batches of results in different ways, depending on the classifier's certainty.
+
+In the test batch of data we've been working with, our classifier comes back with the exact same answer as CRP about 99 percent of the time when its certainty is at least 0.9 -- almost a perfect match. And as you'll see later, in many of the instances where the classifier differs from CRP, the classifier is actually right. Below the 0.9 threshold, the number of results that don't match jumps to above 18 percent. In other words, we might feel comfortable taking the classifier at its word when it's almost positive, but if it's having some doubts we might want to review those answers by hand.
+
+Just to continue the point a little further, results in which the classifier is at least 90 percent confident compose about 98.3 percent of our dataset. The other 1.7 percent -- or about 6,500 records -- is small enough that manual review would be totally doable.
