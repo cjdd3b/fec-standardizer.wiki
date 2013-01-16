@@ -10,9 +10,9 @@ First, we're using Sunlight Labs' [name-cleaver project](https://github.com/sunl
 
 And second, a quick optimization point. We're using Django's ORM to handle the data loading, which means you should always be mindful of transaction management. In this case, we use the [bulk_insert method](https://docs.djangoproject.com/en/dev/releases/1.4/#model-objects-bulk-create-in-the-orm) to insert records 5,000 at a time, meaning the whole import takes only a couple minutes to complete. Later we'll use [manual transaction management](https://docs.djangoproject.com/en/dev/topics/db/transactions/?from=olddocs) for the same reason. Don't under any circumstances try to save each record one at a time as you import them. You will be waiting a very long time.
 
-When this process is finished, you can think of our entire campaign contribution dataset as a universe that looks like this:
+When this process is finished, you can think of our entire campaign contribution dataset as a universe that looks like this (ignore the axis labels):
 
-IMAGE
+![All campaign contributions](https://f.cloud.github.com/assets/947791/72274/5011d5a6-600b-11e2-8520-e0a879918d32.png)
 
 ## Breaking down the problem space
 
