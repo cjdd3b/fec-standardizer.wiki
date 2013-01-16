@@ -55,7 +55,7 @@ To make that judgment, we're going to enlist the help of five common algorithms 
   </tr>
 </table>
 
-Most of the classifiers performed comparably, which given the straightforwardness of this task isn't particularly surprising. In situations like these, I have a bias toward the approach that is simplest and easiest to explain -- in this case, decision trees or logistic regression. Seeing as how decision trees (just barely) had higher performance, we'll go with that to start.
+Most of the classifiers did pretty wel, which given the straightforwardness of this task isn't all that surprising. In situations like these, I have a bias toward the approach that is simplest and easiest to explain -- in this case, decision trees or logistic regression. Seeing as how decision trees just barely had higher performance, we'll go with that to start.
 
 ## Understanding our features
 
@@ -65,8 +65,8 @@ Like most of scikit-learn's classifiers, our decision tree has a built-in abilit
 
 ![Feature importances](https://f.cloud.github.com/assets/947791/70151/e94b3196-5f83-11e2-8f5e-c347ed7713c2.png)
 
-Whoa. Pretty clear features 9 and 11 are supplying the bulk of the predictive power to this model, while the  rest are just adding some value around the edges. In this case, because of the way features are fed into the vectors, the feature numbers correspond to the order in which the feature functions appear in learn/features.py. Number 9 is matching `same_first_name` and 11 is `same_gender`. Meanwhile, four features -- `same_zip_region`, `same_city`, `same_zip_sectionalcenter` and `same_zip_cityarea` -- probably because most of the geographic information they contain is implied by the `zip_sim` function, which is also a strong contributor to the model.
+Whoa. It's pretty clear features 9 and 11 are supplying the bulk of the predictive power to this model, while the  rest are just adding some value around the edges. In this case, because of the way features are fed into the vectors, the feature numbers correspond to the order in which the feature functions appear in learn/features.py. Number 9 is matching `same_first_name` and 11 is `same_gender`. Meanwhile, four features -- `same_zip_region`, `same_city`, `same_zip_sectionalcenter` and `same_zip_cityarea` -- probably because most of the geographic information they contain is implied by the `zip_sim` function, which is also a strong contributor to the model.
 
-Zero-valued features can pretty safely be removed, and doing so can be a good way to optimize your code -- particularly if they are expensive to calculate. In this case, they aren't doing any harm, so we'll leave them in for simplicity's sake.
+Zero-valued features can usually be removed, and doing so can be a good way to optimize your code -- particularly if those features are expensive to calculate. In this case, they aren't doing any harm, so we'll leave them in for simplicity's sake.
 
 ## Taking advantage of match probabilities
