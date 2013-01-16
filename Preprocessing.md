@@ -4,7 +4,7 @@ Preprocessing steps go here
 
 **Relevant code**: BLAH
 
-Not a lot special going on here. Just a couple points worth remembering:
+Not a lot special going on here. Just a couple things worth remembering:
 
 First, we're using Sunlight Labs' [name-cleaver project](https://github.com/sunlightlabs/name-cleaver) to parse contributor names into first, middle, last, suffix, etc. It's a great tool, but a huge chunk of our work going forward will also be based on its performance, so it should be tested thoroughly on any new input data before it is used for other applications. If it doesn't work properly, nothing in this entire workflow will.
 
