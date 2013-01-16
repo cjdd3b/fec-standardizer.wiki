@@ -15,3 +15,5 @@ When this process is finished, you can think of our entire campaign contribution
 IMAGE
 
 ## Breaking down the problem space
+
+Now at this point, if we had access to a massively powerful supercomputer, we could naively compare every contribution against every other contribution in true O(n^2) style in order to link the ones that seem to come from the same person. But even for our relatively small 100,000-record dataset, that would require 10 billion individual comparisons. We can be a little more efficient than that.
