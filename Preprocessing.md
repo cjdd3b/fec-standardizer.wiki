@@ -57,8 +57,14 @@ Another technique, known as [locality-sensitive hashing](http://en.wikipedia.org
 
 Again, owing to my bias to keep things simple, I'll use the last names approach for the rest of this example. Last names seem to be typoed infrequently enough to be dealt with as edge cases.
 
+ONE MORE STEP
+
 Once the script is done running, what we've effectively done to the data is described in the image below. Rather than dealing with one massive universe of all campaign contributions, we're now looking at a bunch of smaller subsets that we'll process one at a time.
 
 ![All contributions blocked](https://f.cloud.github.com/assets/947791/72308/a7e5c82c-600c-11e2-90ea-b1dd1019c3d4.png)
 
 ## Extracting features
+
+**Relevant code**: BLAH
+
+The next step is to go through each of our last name groups and start looking for contributions that might be from the same person. But in order to do that, we'll first need to translate  
