@@ -26,7 +26,7 @@ So at this point, the question becomes how best to divide up the dataset into gr
 
 The first option is the most intuitive: Break up the records by last name. Compare all the Smiths and Joneses against each other to see which ones look the same. There are 35,369 unique last name groups in our dataset, each containing an average of about 2.8 records. That end up breaking down to about 1.8 million individual comparisons -- a whole lot fewer than the 10 billion we started with. The downside is that last names can be typoed or otherwise expressed in multiple ways. At least one "Smith" in our dataset appears as "Smtih."
 
-Another technique, known as [locality-sensitive hashing](http://en.wikipedia.org/wiki/Locality-sensitive_hashing) can mitigate that problem. The details of the algorithm are beyond the scope of this little writeup (they can be found [here](http://infolab.stanford.edu/~ullman/mmds/book.pdf) if you're interested) but essentially LSH is a linear-time algorithm that can be used for clustering similar text strings -- in this case, names. Using the parameters assigned in the script, LSH ends up returning X clusters with an average membership of Y donor names. In practice, that also leads to about 1.8 million individual comparisons. Plus, "Smith" and "Smtih" appear (appropriately) in the same group.
+Another technique, known as [locality-sensitive hashing](http://en.wikipedia.org/wiki/Locality-sensitive_hashing) can mitigate that problem. The details of the algorithm are beyond the scope of this little writeup (they can be found [here](http://infolab.stanford.edu/~ullman/mmds/book.pdf) if you're interested) but essentially LSH is a linear-time algorithm that can be used for clustering similar text strings -- in this case, names. Using the parameters assigned in the script, LSH ends up returning X clusters with an average membership of Y donor names. In practice, that also leads to about 1.8 million individual comparisons. Plus, "Smith" and "Smtih" appear in the same group.
 
 <table>
   <tr>
@@ -41,15 +41,15 @@ Another technique, known as [locality-sensitive hashing](http://en.wikipedia.org
     <th>Last names</th>
     <td>35,369</td>
     <td>2.8</td>
-    <td>0</td>
+    <td>1,836,445</td>
     <td>Easy to understand and explain; fast; works pretty well</td>
     <td>Susceptible to typos and variations in last name text</td>
   </tr>
   <tr>
     <th>LSH</th>
-    <td></td>
-    <td></td>
-    <td></td>
+    <td>23,771</td>
+    <td>1.4</td>
+    <td>1,836,439</td>
     <td>Fuzzy matching deals with simple typos</td>
     <td>Harder to explain and diagnose; slower (in our implementation)</td>
   </tr>
