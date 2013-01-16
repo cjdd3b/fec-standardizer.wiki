@@ -28,6 +28,33 @@ The first option is the most intuitive: Break up the records by last name. Compa
 
 Another technique, known as [locality-sensitive hashing](http://en.wikipedia.org/wiki/Locality-sensitive_hashing) can mitigate that problem. The details of the algorithm are beyond the scope of this little writeup (they can be found [here](http://infolab.stanford.edu/~ullman/mmds/book.pdf) if you're interested) but essentially LSH is a linear-time algorithm that can be used for clustering similar text strings -- in this case, names. Using the parameters assigned in the script, LSH ends up returning X clusters with an average membership of Y donor names. In practice, that also leads to about 1.8 million individual comparisons. Plus, "Smith" and "Smtih" appear (appropriately) in the same group.
 
+<table>
+  <tr>
+    <th>Grouping process</th>
+    <th>No. of groups</th>
+    <th>Avg. group size</th>
+    <th>Total pairwise comparisons</th>
+    <th>Pros</th>
+    <th>Cons</th>
+  </tr>
+  <tr>
+    <th>Last names</th>
+    <td>35,369</td>
+    <td>2.8</td>
+    <td>0</td>
+    <td>Easy to understand and explain; fast; works pretty well</td>
+    <td>Susceptible to typos and variations in last name text</td>
+  </tr>
+  <tr>
+    <th>LSH</th>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>Fuzzy matching deals with simple typos</td>
+    <td>Harder to explain and diagnose; slower (in our implementation)</td>
+  </tr>
+</table>
+
 ![All contributions blocked](https://f.cloud.github.com/assets/947791/72308/a7e5c82c-600c-11e2-90ea-b1dd1019c3d4.png)
 
 ## Extracting features
