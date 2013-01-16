@@ -65,7 +65,7 @@ Like most of scikit-learn's classifiers, our decision tree has a built-in abilit
 
 Whoa. It's pretty clear features 9 and 11 are supplying the bulk of the predictive power to this model, while the  rest are just adding some value around the edges. In this case, because of the way features are fed into the vectors, the feature numbers correspond to the order in which the feature functions appear in learn/features.py. Number 9 is matching `same_first_name` and 11 is `same_gender`. Meanwhile, four features -- `same_zip_region`, `same_city`, `same_zip_sectionalcenter` and `same_zip_cityarea` -- probably because most of the geographic information they contain is implied by the `zip_sim` function, which is also a strong contributor to the model.
 
-Zero-valued features can usually be removed, and doing so can be a good way to optimize your code -- particularly if those features are expensive to calculate. In this case, they aren't doing any harm, so we'll leave them in for simplicity's sake.
+Zero-valued features can usually be removed, and doing so can be a good way to optimize your code -- particularly if those features are expensive to calculate. But they aren't doing any harm in this case, so we'll leave them in for simplicity's sake.
 
 ## A quick word about probabilistic matching
 
