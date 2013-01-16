@@ -24,4 +24,6 @@ One way of dealing with the problem is to break down the entire universe of camp
 
 So at this point, the question becomes how best to divide up the dataset into groups that are small enough to be computationally feasible but large enough that they are likely to contain every match in the dataset. We've got a couple options, each with their own pros and cons.
 
+The first option is the most intuitive: Break up the records by last name. Compare all the Smiths and Joneses against each other to see which ones look the same. There are 32,977 unique last name groups in our dataset, each containing an average of about 3 records. NUMBER OF COMPARISONS. The downside is that last names change, and they can easily be typoed. 
+
 ![All contributions blocked](https://f.cloud.github.com/assets/947791/72308/a7e5c82c-600c-11e2-90ea-b1dd1019c3d4.png)
