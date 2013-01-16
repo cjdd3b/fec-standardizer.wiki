@@ -20,4 +20,8 @@ When this process is finished, you can think of our entire campaign contribution
 
 Now at this point, if we had access to a massively powerful supercomputer, we could naively compare every contribution against every other contribution in true O(n^2) style in order to link the ones that seem to come from the same person. But even for our relatively small 100,000-record dataset, that would require 10 billion individual comparisons. We can be more efficient than that.
 
+One way of dealing with the problem is to break down the entire universe of campaign contributions into groups that are likely to contain matching pairs. This can make a huge difference. For example, if we broke down the entire dataset into 100 different subgroups, each with 1,000 contributions, the number of comparisons we'd have to run to find potential matches would drop from 10 billion to (1,000 ^ 2) * 100, or 100 million -- still an unnecessarily huge number, but a drop of two whole orders of magnitude.
+
+So at this point, the question becomes how best to divide up the dataset into groups that are small enough to be computationally feasible but large enough that they are likely to contain every match in the dataset. We've got a couple options, each with their own pros and cons.
+
 ![All contributions blocked](https://f.cloud.github.com/assets/947791/72308/a7e5c82c-600c-11e2-90ea-b1dd1019c3d4.png)
