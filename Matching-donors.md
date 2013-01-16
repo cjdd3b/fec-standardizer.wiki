@@ -63,6 +63,6 @@ Now that we've chosen our classifier, we can go back and refine our process a li
 
 Like most of scikit-learn's classifiers, our decision tree has a built-in ability to compute the importance of input features, which lets us make some judgments about which ones to leave in and which ones to take out. Here's how the features look in our existing model:
 
-PICTURE
+![Feature importances](https://f.cloud.github.com/assets/947791/70151/e94b3196-5f83-11e2-8f5e-c347ed7713c2.png)
 
 
