@@ -65,4 +65,4 @@ Like most of scikit-learn's classifiers, our decision tree has a built-in abilit
 
 ![Feature importances](https://f.cloud.github.com/assets/947791/70151/e94b3196-5f83-11e2-8f5e-c347ed7713c2.png)
 
-
+Whoa. Pretty clear features 9 and 11 are supplying the bulk of the predictive power to this model, while four features are completely zeroed out.
