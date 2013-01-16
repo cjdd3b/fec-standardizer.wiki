@@ -55,7 +55,7 @@ To make that judgment, we're going to enlist the help of five common algorithms 
   </tr>
 </table>
 
-Most of the classifiers did pretty wel, which given the straightforwardness of this task isn't all that surprising. In situations like these, I have a bias toward the approach that is simplest and easiest to explain -- in this case, decision trees or logistic regression. Seeing as how decision trees just barely had higher performance, we'll go with that to start.
+Most of the classifiers did pretty well, which given the straightforwardness of this task isn't all that surprising. In situations like these, I have a bias toward the approach that is simplest and easiest to explain -- in this case, decision trees or logistic regression. Seeing as how decision trees just barely had higher performance, we'll go with that to start.
 
 ## Understanding our features
 
