@@ -1,6 +1,4 @@
-Welcome to the fec-standardizer wiki!
-
-Blah blah blah
+In the last section, we explained how we preprocessed the data -- breaking down the problem space, extracting features, and setting things up to find similar donors using a graph-based approach. This section will talk about the next step: using a simple decision tree classifier to define the edges in our graph so we can cluster them later.
 
 ## Choosing a classifier
 
