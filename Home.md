@@ -61,3 +61,8 @@ Most of the classifiers performed comparably, which given the straightforwardnes
 
 Now that we've chosen our classifier, we can go back and refine our process a little bit. In testing, we used all of the 15 features we developed to train and test our decision tree -- and it did pretty well. But some features are more useful than others.
 
+Like most of scikit-learn's classifiers, our decision tree has a built-in ability to compute the importance of input features, which lets us make some judgments about which ones to leave in and which ones to take out. Here's how the features look in our existing model:
+
+PICTURE
+
+
