@@ -71,7 +71,7 @@ Once the script is done running, what we've effectively done to the data is desc
 
 The next step is to go through each of our last name groups and start looking for contributions that might be from the same person. But in order to do that, we'll first need to translate our contributions into features that a machine learning algorithm can understand.
 
-Remember that within each subset, we want to look at each pairs of donations and determine whether they probably came from the same person. That means we're asking our classifier to evaluate each possible pair and determine similarity based on how the two donors involved compare.
+Remember that within each subset, we want to look at each pairs of donations and determine whether they came from the same person. That means we're asking our classifier to evaluate each possible pair and determine similarity based on how the two donors involved compare.
 
 Step one is transforming each match into a feature vector that explains all the ways each donor could be similar or different. Do they have the same first name? Middle initial? How similar are their ZIP codes? Do they have similar occupations? And so on.
 
