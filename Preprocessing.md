@@ -16,7 +16,7 @@ Once the data is loaded, you can think of our entire dataset as a large universe
 
 ## Breaking down the problem space
 
-**Relevant code**: BLAH
+**Relevant code**: [bin/extract_features.py](https://github.com/cjdd3b/fec-standardizer/blob/master/campfin/bin/extract_features.py)
 
 As I mentioned in the previous section, the objective of our processing task is to look through each of the contributions in the dataset and connect the ones that seem to come from the same person.
 
@@ -69,7 +69,7 @@ Once the script is done running, we'll no longer be dealing with a huge universe
 
 ## Extracting features
 
-**Relevant code**: BLAH
+**Relevant code**: [bin/extract_features.py](https://github.com/cjdd3b/fec-standardizer/blob/master/campfin/bin/extract_features.py)
 
 The next step is to go through each of our last name groups and start looking for contributions that might be from the same person. But in order to do that, we'll first need to translate our contributions into features that a machine learning algorithm can understand.
 
