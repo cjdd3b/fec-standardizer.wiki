@@ -88,3 +88,9 @@ def same_state(c1, c2):
 ```
 
 As you can see, the function returns a boolean -- 1 or 0 -- depending on whether the two donors report coming from the same state. You can imagine this would be useful to a classifier trying to distinguish between Joe Smith in Arkansas and Joe Smith in Minnesota.
+
+In all, this project contains [15 of these features](https://github.com/cjdd3b/fec-standardizer/blob/master/campfin/learn/features.py), which draw from the parsed and unparsed name fields, city, state, zip code, occupation and employer. CRP data also comes with street addresses, which would almost certainly improve the classifier's accuracy, but we're not including them for now. The ultimate goal is to generalize this classifier to any campaign finance dataset -- local, state or federal -- and outside of federal data, addresses are often hard to come by.
+
+Feature vectors are created and assigned to matches automatically during the grouping step. If you look in the database, you'll see they look like this: `[1, 1, 1, 1.0, 0.7142857142857143, 1, 1, 0.09090909090909091, 1, 1, 1, 1.0, 1, 1.0, 1]`. The order of the specific features is a little hard to decipher, so it's printed out whenever you run `extract_features.py` for reference.
+
+In the next section, you'll see how our classifier puts these features to use.
