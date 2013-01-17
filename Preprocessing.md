@@ -52,8 +52,8 @@ Another technique, known as [locality-sensitive hashing](http://en.wikipedia.org
     <td>23,771</td>
     <td>1.4</td>
     <td>1,836,439</td>
-    <td>Fuzzy matching deals with simple typos</td>
-    <td>Harder to explain and diagnose; slower (in our implementation)</td>
+    <td>Fuzzy matching deals with things like typos</td>
+    <td>Harder to explain and diagnose; requires more DB queries (in our implementation)</td>
   </tr>
 </table>
 
