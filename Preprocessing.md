@@ -2,7 +2,7 @@ Preprocessing steps go here
 
 ## Importing the data
 
-**Relevant code**: BLAH
+**Relevant code**: [bin/import_data.py](https://github.com/cjdd3b/fec-standardizer/blob/master/campfin/bin/import_data.py)
 
 The first thing we have to do is import our test data -- a random 100,000-record slice of individual donors to federal campaigns from the 2011-2012 election cycle, [as cleaned and processed by CRP](http://data.influenceexplorer.com/bulk/). Not a lot special going on with the import itself. Just a couple things worth remembering:
 
