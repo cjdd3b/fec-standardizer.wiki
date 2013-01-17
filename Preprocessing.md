@@ -57,9 +57,11 @@ Another technique, known as [locality-sensitive hashing](http://en.wikipedia.org
 
 Again, owing to my bias to keep things simple, I'll use the last names approach for the rest of this example. Last names seem to be typoed infrequently enough to be dealt with as edge cases.
 
-It's worth pointing out that we can actually reduce the potential universe of matches even further with just one more tweak -- namely throwing out potential pairs within a last name group that are so dissimilar could never in a million years be matches. Chances are pretty strong that Johann Smith who lives in Los Angeles is not the same as Steve Smith who lives in Rhode Island, even though their last names are the same. This is determined by calculating the [Jaccard similarity](http://en.wikipedia.org/wiki/Jaccard_index) of the 2-shingles of the first name, city and state of each potential pair. If the two strings are less than 10 percent similar, chances are they'd never be a match. This approach also has the benefit of excluding any name that only appears in the dataset once (we'll assign IDs to those later), which pares down our universe of potential matches to less than 400,000.
+It's worth pointing out that we can actually reduce the potential universe of matches even further with just one more tweak -- namely throwing out potential pairs within a last name group that are so dissimilar could never in a million years be matches. Chances are pretty strong that Johann Smith who lives in Los Angeles is not the same as Steve Smith who lives in Rhode Island, even though their last names are the same.
 
-We use the `INITIAL_LIKELIHOOD` parameter at the top of our script to establish that cutoff.
+This is determined by calculating the [Jaccard similarity](http://en.wikipedia.org/wiki/Jaccard_index) of the 2-shingles of the first name, city and state of each potential pair. If the two strings are less than 10 percent similar, chances are they'd never be a match. This approach also has the benefit of excluding any name that only appears in the dataset once (we'll assign IDs to those later), which pares down our universe of potential matches to less than 400,000.
+
+We use the `INITIAL_LIKELIHOOD` parameter at the top of our script to establish this cutoff.
 
 Once the script is done running, what we've effectively done to the data is described in the image below. Rather than dealing with one massive universe of all campaign contributions, we're now looking at a bunch of smaller subsets that we'll process one at a time.
 
