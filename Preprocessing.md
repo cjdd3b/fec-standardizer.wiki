@@ -69,4 +69,6 @@ Once the script is done running, what we've effectively done to the data is desc
 
 **Relevant code**: BLAH
 
-The next step is to go through each of our last name groups and start looking for contributions that might be from the same person. But in order to do that, we'll first need to translate  
+The next step is to go through each of our last name groups and start looking for contributions that might be from the same person. But in order to do that, we'll first need to translate our contributions into features that a machine learning algorithm can understand.
+
+Remember that the approach we're taking to this problem combines machine learning and graph algorithms. Within each subset, we want to look at pairs of donations and determine whether they probably came from the same person. 
