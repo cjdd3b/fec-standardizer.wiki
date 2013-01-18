@@ -95,4 +95,4 @@ In all, this project contains [15 of these features](https://github.com/cjdd3b/f
 
 After this round of processing, each pair is assigned a vector with values corresponding to each feature, something like this: `[1, 1, 1, 1.0, 0.7142857142857143, 1, 1, 0.09090909090909091, 1, 1, 1, 1.0, 1, 1.0, 1]`. The order of the specific features is a little hard to decipher, so it's printed out whenever you run `extract_features.py` for reference.
 
-In the next section, you'll see how our classifier puts these features to use.
+In the [next section](https://github.com/cjdd3b/fec-standardizer/wiki/Matching-donors), you'll see how our classifier puts these features to use.
