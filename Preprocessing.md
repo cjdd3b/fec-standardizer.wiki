@@ -50,7 +50,7 @@ Another technique, known as [locality-sensitive hashing](http://en.wikipedia.org
   <tr>
     <th>LSH</th>
     <td>23,771</td>
-    <td>1.4</td>
+    <td>4</td>
     <td>1,836,439</td>
     <td>Fuzzy matching deals with things like typos</td>
     <td>Less intuitive; requires more DB queries (in my implementation)</td>
