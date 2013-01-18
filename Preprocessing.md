@@ -71,7 +71,7 @@ Once the script is done running, we'll no longer be dealing with a huge universe
 
 **Relevant code**: [bin/extract_features.py](https://github.com/cjdd3b/fec-standardizer/blob/master/campfin/bin/extract_features.py), [learn/features.py](https://github.com/cjdd3b/fec-standardizer/blob/master/campfin/learn/features.py)
 
-It's probably unfair and a little confusing to frame feature extraction as a totally different step in this workflow. It's actually [https://github.com/cjdd3b/fec-standardizer/blob/master/campfin/bin/extract_features.py#L86](done) as we're creating and assigning the groups above. But the idea of translating data into features is still conceptually important, so that's what I'll explain here.
+It's probably unfair and a little confusing to frame feature extraction as a totally different step in this workflow. It's actually [done](https://github.com/cjdd3b/fec-standardizer/blob/master/campfin/bin/extract_features.py#L86) as we're creating and assigning the groups above. But the idea of translating data into features is still conceptually important, so that's what I'll explain here.
 
 Remember that within each subset, we want to look at each pairs of donations and determine whether they came from the same person. For that we're going to enlist a machine learning classifier and ask it a simple question: Given various attributes about the two donors in this pair, are they they same person or not?
 
