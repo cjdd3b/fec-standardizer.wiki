@@ -20,11 +20,13 @@ And the way we'll do that is by using simple machine learning.
 
 ## Choosing a classifier
 
-For this project, all of our machine learning muscle is coming from scikit-learn -- a great Python library that saves us from having to implement any significant machine learning algorithms ourselves. It comes with all sorts of [supervised learning algorithms](http://scikit-learn.org/stable/supervised_learning.html), which means our job is to figure out which one is best for the task.
+**Relevant code**: [tests/classifier_diagnostics.py](https://github.com/cjdd3b/fec-standardizer/blob/master/campfin/tests/classifier_diagnostics.py)
 
-Now that we've prepped our data, the classification task is pretty straightforward. Given a pair of contributions, we want our classifier to make a simple binary choice: Are they from the same person or not? They make this determination based on the feature vectors we created earlier, which contain 15 possible dimensions on which two contributors might match: they have similar names; they come from the same ZIP code; their occupations and/or employers are similar; etc.
+For this project, our machine learning muscle is coming from [scikit-learn](http://scikit-learn.org/stable/) -- a great Python library that saves us from having to implement any significant machine learning algorithms ourselves. It comes with all sorts of [supervised learning algorithms](http://scikit-learn.org/stable/supervised_learning.html), and Step 1 is figuring out which one is best for the task.
 
-To make that judgment, we're going to enlist the help of five common algorithms to see which one works best. Specifically, we'll be trying decision trees, logistic regression, Gaussian naive Bayes, random forests and support vector machines. And because our dataset has way more negative examples than positive ones, we'll be using precision, recall, and their combined measure, F1, as our accuracy metric. Here's how the results break down across the entire 100,000-record example set:
+Now that we've [prepped our data](https://github.com/cjdd3b/fec-standardizer/wiki/Preprocessing), the classification task is pretty straightforward. Given a pair of contributions, we want our classifier to make a simple binary choice: Are they from the same person or not? They make this determination based on the feature vectors we created earlier, which contain 15 possible dimensions on which two contributors might match: they have similar names; they come from the same ZIP code; their occupations and/or employers are similar; etc.
+
+To start, we're going to enlist the help of five common algorithms to see which one works best. Specifically, we'll be trying decision trees, logistic regression, Gaussian Naive Bayes, random forests and support vector machines. And because our dataset has way more negative examples than positive ones, we'll be using [precision, recall](http://en.wikipedia.org/wiki/Precision_and_recall), and their combined measure, [F1](http://en.wikipedia.org/wiki/F1_score), as our accuracy metric. Here's how the results break down across the entire 100,000-record example set:
 
 <table>
   <tr>
