@@ -4,7 +4,7 @@ Here are a few examples of applications that might derive from this process at t
 
 ## Potential applications
 
-Recall that part of the motivation behind this project was to generalize the standardization of donor names across campaign finance datasets. The main fields in most campaign finance datasets -- local, state or federal -- look pretty much the same: donor name, recipient name, some location information, and often some info about occupation and employer. CRP does a great job cleaning up this data on the national level, and the National Institute for Money in State Politics does some similar cleanup at the state level, but neither of them are going to be able to standardize your local city council's campaign finance records on demand. So there's one application right there.
+Recall that part of the motivation behind this project was to generalize the standardization of donor names across campaign finance datasets. The main fields in most campaign finance datasets -- local, state or federal -- look pretty much the same: donor name, recipient name, some location information, and often some info about occupation and employer. CRP does a great job cleaning up this data on the national level, and the National Institute for Money in State Politics does something similar for the states, but neither of them are going to be able to standardize your local city council's campaign finance records on demand. So there's one application right there.
 
 But that still leaves a bigger question: What's the point of standardizing this stuff at all?
 
