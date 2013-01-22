@@ -1,4 +1,4 @@
-INTRO TEXT GOES HERE
+Before we get to the fun part of analyzing the data, we first need to prepare our raw campaign contributions to be run through our algorithms. Those steps are outlined here:
 
 ## Importing the data
 
