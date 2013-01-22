@@ -44,7 +44,7 @@ There were 100,000 records in the entire dataset. Of those, 423 couldn't be prop
 
 An informal review of the errors reveals a few interesting insights about what the classifier consistently gets right and wrong:
 
-- It seems like most of the so-called "false positives" actually appear to be correct matches, implying that the Random Forest is catching some things CRP's system didn't.
+- It seems like most of the so-called "false positives" actually appear to be correct matches, implying that the Random Forest is catching some things CRP's system didn't. This also happens with false negatives, although less often.
 - It has some problems with suffixes like Jr. and Sr., particularly when they aren't parsed right. The [name-cleaver](https://github.com/sunlightlabs/name-cleaver) parser we used in the preprocessing phase normally does a great job, but sometimes it misparses strings like "DE CLEVA, PAUL MR SR" where the suffix (SR) comes after the prefix (MR). This was a pretty typical problem among false positives. 
 - It also occasionally groups together people who have very similar or identical names and live in the same city or ZIP code, particularly if the text describing their occupation and employer is similar as well. This doesn't seem to happen a lot, but it pops up from time to time.
 - Among false negatives, BLAH
