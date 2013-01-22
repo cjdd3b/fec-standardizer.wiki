@@ -75,7 +75,9 @@ Our job in this test is to see how often our classifier makes the same judgments
   </tr>
 </table>
 
-Most of the classifiers did pretty well, which given the straightforwardness of this task isn't all that surprising. In situations like these, I have a bias toward the approach that is simplest and easiest to explain -- in this case, decision trees or logistic regression. Seeing as how decision trees just barely had higher performance, we'll go with that to start.
+Most of the classifiers did pretty well, but the winner is the Random Forest -- essentially an [ensemble of decision trees](http://en.wikipedia.org/wiki/Random_forest) that also happens to be the new hotness in a lot of machine learning circles these days. The nitty gritty about how it works is beyond the scope of this writeup, but you can read more about it on the web.
+
+Going forward, we'll be using the Random Forest classifier to find our matching pairs.
 
 ## Understanding the feature space
 
