@@ -71,7 +71,7 @@ We're going to use a technique called <a href="http://en.wikipedia.org/wiki/Cros
     <td>0.96</td>
     <td>0.96</td>
     <td>0.96</td>
-    <td>Using 10 estimators for speed purposes.</td>
+    <td>Using just 10 estimators for speed purposes</td>
   </tr>
 </table>
 
