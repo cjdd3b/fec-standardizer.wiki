@@ -145,4 +145,4 @@ So now the classifier has run through our nearly 400,000 potential matches and m
 
 ![Group with links](https://f.cloud.github.com/assets/947791/87141/3a01b164-64b6-11e2-82b0-69a8d14e3866.png)
 
-The next step, which we'll look at in the next section, is to find clusters of linked nodes and label them as a single donor.
+The next step, which we'll look at in the [next section](https://github.com/cjdd3b/fec-standardizer/wiki/Defining-donor-clusters), is to find clusters of linked nodes and label them as a single donor.
