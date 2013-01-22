@@ -2,6 +2,6 @@ In the [last section](https://github.com/cjdd3b/fec-standardizer/wiki/Matching-d
 
 Visually, we're now taking our connected contributions and turning them into donors, like this:
 
-IMAGE
+![Linked contributions](https://f.cloud.github.com/assets/947791/87531/8e179fba-64c6-11e2-951b-0a4513d7b2cf.png)
 
 ## Finding connected components
