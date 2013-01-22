@@ -40,7 +40,7 @@ Good news! Once this step is finished, **we're done**! Now let's see how we did.
 
 We know from our earlier tests that our Random Forest classifier has a precision, recall and F1 of 0.96 when identifying contributions from matching donors. But how does that translate to our final dataset? In the test run I did for this write-up, which uses a random slice of 10,000 records as training examples, here's how the final results looked.
 
-There were 100,000 records in the entire dataset. Of those, 423 couldn't be properly tested because of missing data or inconsistencies. Within the remaining 99,577, the classifier came back with 1,188 potential false positives and 1,343 potential false negatives. On its face, the error rate looks like it would be about 2.5 percent, but it's probably a bit less than that. The query for false negatives in particular surfaces every record that is identified under one ID by CRP and multiple IDs by the Random Forest. That means some of what it's returning are actually correct examples, so the real mismatch rate is probably a bit closer to 2 percent. That's a bit better than, but still consistent with, the performance we saw in our classifier tests.
+There were 100,000 records in the entire dataset. Of those, 423 couldn't be properly tested because of missing data or inconsistencies. Within the remaining 99,577, the classifier came back with 1,188 potential false positives and 1,343 potential false negatives. On its face, the error rate looks like it would be about 2.5 percent, but it's probably a bit less than that. Because of the [way I'm querying out false negatives](https://github.com/cjdd3b/fec-standardizer/blob/master/campfin/tests/match_tests.py#L16-L50), our error sets also include some correctly classified examples, so the real mismatch rate is probably a bit closer to 2 percent. That's a bit better than, but still consistent with, the performance we saw in our earlier tests.
 
 An informal review of the errors reveals a few interesting insights about what the classifier consistently gets right and wrong:
 
@@ -50,6 +50,4 @@ An informal review of the errors reveals a few interesting insights about what t
 - Among false negatives, the Random Forest sometimes stumbles on people that list addresses in multiple states, even if they're clearly the same person. This happens especially often around the DC area, where people might live in Virginia or Maryland but work in the District. This might be improved by building a feature that calculates actual distance between ZIP codes.
 - It also sometimes messes up certain nicknames (Jack/John, William/Bill, etc.), again partially due to the name-cleaver. This could pretty easily be improved by beefing up the cleaver's nickname detection.
 
-All in all, it seems safe to assume we might be able to boost the classifier's performance by maybe a percentage point by running through a little further cleanup. We'll talk about that a little more in the next and final section. 
-
-
+All in all, it seems safe to assume we might be able to boost the classifier's performance by maybe a percentage point by running through a little further cleanup. We'll talk about that a little more in the [next and final section](https://github.com/cjdd3b/fec-standardizer/wiki/Applications-and-next-steps). 
