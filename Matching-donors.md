@@ -85,7 +85,7 @@ Going forward, we'll be using the Random Forest classifier to find our matching 
 
 Now that we've chosen our classifier, it helps to have some insight on how it interprets our data. A good place to start is understanding which features are the most useful for a given classification task. Like most of scikit-learn's classifiers, our Random Forest has a built-in ability to compute the importance of input features. Let's take a look:
 
-![Feature importances](https://f.cloud.github.com/assets/947791/70151/e94b3196-5f83-11e2-8f5e-c347ed7713c2.png)
+![Feature importances](https://f.cloud.github.com/assets/947791/87351/d27eb5e8-64bd-11e2-92b6-d834747d4f63.png)
 
 Whoa. It's pretty clear features 9 and 11 are supplying the bulk of the predictive power to this model, while the  rest are just adding some value around the edges. In this case, because of the way features are fed into the vectors, the feature numbers correspond to the order in which the feature functions appear in learn/features.py. Number 9 is matching `same_first_name` and 11 is `same_gender`. Meanwhile, four features -- `same_zip_region`, `same_city`, `same_zip_sectionalcenter` and `same_zip_cityarea` -- probably because most of the geographic information they contain is implied by the `zip_sim` function, which is also a strong contributor to the model.
 
