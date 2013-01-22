@@ -10,11 +10,11 @@ Now is a good time to review that our approach to finding similar donors basical
 
 This section focuses on the second step in that workflow: Looking at each of the contribution pairs within the groups we created in the last section and determining whether they are indeed from the same person. In visual terms, pretend each of the groups we created in the last step looks like this:
 
-IMAGE
+![Single group](https://f.cloud.github.com/assets/947791/87142/3a4ba97c-64b6-11e2-8840-52da8d98d1b0.png)
 
 What we're doing here is linking together individual donations if they look like they're from the same person, like this:
 
-IMAGE
+![Group with links](https://f.cloud.github.com/assets/947791/87141/3a01b164-64b6-11e2-82b0-69a8d14e3866.png)
 
 And the way we'll do that is by using simple machine learning.
 
