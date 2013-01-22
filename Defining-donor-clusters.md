@@ -35,3 +35,5 @@ That process, which is pretty well documented in the `assign_clusters()` functio
 Good news! Once this step is finished, **we're done**! Now let's see how we did.
 
 ## Evaluating the errors
+
+**Relevant code**: [tests/match_tests.py](https://github.com/cjdd3b/fec-standardizer/blob/master/campfin/bin/match_tests.py)
