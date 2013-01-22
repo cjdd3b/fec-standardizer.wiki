@@ -100,7 +100,7 @@ Indeed, the accuracy of our classifier drops off substantially as it becomes les
 <table>
   <tr>
     <th>Confidence</th>
-    <th>Total observations</th>
+    <th>Total observations (match records)</th>
     <th>Precision</th>
     <th>Recall</th>
     <th>F1</th>
