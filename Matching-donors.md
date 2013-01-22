@@ -93,7 +93,9 @@ On top of being interesting, this knowledge can help guide some of our decision-
 
 ## A quick word about probabilistic matching
 
-Most of the classifiers built into scikit-learn, including the Random Forest we're using, have the ability to return their classification results with some sort of probability attached. In other words, instead of saying two contributions are from the same donor, they can say the classifier is 90 percent confident that's the case. This is a hugely powerful tool for us because it allows us to handle different batches of results in different ways, depending on the classifier's certainty.
+Most of the classifiers built into scikit-learn, including the Random Forest we're using, have the ability to return their classification results with a probability attached. In other words, instead of saying two contributions are definitely from the same donor, the classifier can say it is 90, or 80, or 70 percent confident that's the case. This is a hugely powerful tool for us because it allows us to handle different batches of results in different ways, depending on the classifier's certainty.
+
+Indeed, the accuracy of our classifier drops off substantially as it becomes less certain. You can see that pattern in the following table:
 
 <table>
   <tr>
@@ -104,34 +106,38 @@ Most of the classifiers built into scikit-learn, including the Random Forest we'
     <th>F1</th>
   </tr>
   <tr>
-    <td>0.9 or higher</td>
+    <th>0.9 or higher</th>
     <td>361,708</td>
     <td>0.98</td>
     <td>0.99</td>
     <td>0.98</td>
   </tr>
   <tr>
-    <td>0.8 - 0.9</td>
+    <th>0.8 - 0.9</th>
     <td>2,813</td>
     <td>0.84</td>
     <td>0.86</td>
     <td>0.85</td>
   </tr>
   <tr>
-    <td>0.7 - 0.8</td>
+    <th>0.7 - 0.8</th>
     <td>1,407</td>
     <td>0.81</td>
     <td>0.73</td>
     <td>0.77</td>
   </tr>
   <tr>
-    <td>Lower than 0.7</td>
+    <th>Lower than 0.7</th>
     <td>1,934</td>
     <td>0.7</td>
     <td>0.49</td>
     <td>0.58</td>
   </tr>
 </table>
+
+The classifier is virtually certain about the overwhelming majority of our pairs (0.9 and above), and its F1 in that section, 0.98, is a couple points higher than its performance on the dataset at large. But below that its accuracy falls off a cliff, bottoming out around 0.58 when its confidence score is less than 0.7.
+
+The good news is that the number of records in which our classifier is less than 90 percent confident represents only about 1 percent of our dataset: about 6,100 pairs in total. The number is small enough that we could easily farm those records out for manual review, which would likely bring our overall accuracy up a point or two.
 
 ## Turning matches into donors
 
