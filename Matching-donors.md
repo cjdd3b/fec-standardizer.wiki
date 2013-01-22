@@ -108,28 +108,28 @@ Most of the classifiers built into scikit-learn, including the Random Forest we'
     <th>361,708</th>
     <th>0.98</th>
     <th>0.99</th>
-    <th>F1</th>
+    <th>0.98</th>
   </tr>
   <tr>
     <th>0.8 - 0.9</th>
     <th>2,813</th>
     <th>0.84</th>
     <th>0.86</th>
-    <th>F1</th>
+    <th>0.85</th>
   </tr>
   <tr>
     <th>0.7 - 0.8</th>
     <th>1,407</th>
     <th>0.81</th>
     <th>0.73</th>
-    <th>F1</th>
+    <th>0.77</th>
   </tr>
   <tr>
     <th>Lower than 0.7</th>
     <th>1,934</th>
     <th>0.7</th>
     <th>0.49</th>
-    <th>F1</th>
+    <th>0.58</th>
   </tr>
 </table>
 
