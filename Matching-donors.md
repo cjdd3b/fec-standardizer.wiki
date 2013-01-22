@@ -28,7 +28,7 @@ Now that we've [prepped our data](https://github.com/cjdd3b/fec-standardizer/wik
 
 To start, we're going to enlist the help of five common algorithms to see which one works best. Specifically, we'll be trying decision trees, logistic regression, Gaussian Naive Bayes, random forests and support vector machines. And because our dataset has way more negative examples than positive ones, we'll be using [precision, recall](http://en.wikipedia.org/wiki/Precision_and_recall), and their combined measure, [F1](http://en.wikipedia.org/wiki/F1_score), as our accuracy metric.
 
-We're going to use a technique called [k-fold cross-validation](http://en.wikipedia.org/wiki/Cross-validation_(statistics)#K-fold_cross-validation) to see how our classifiers perform across different subsets of our data. Think of it as testing each classifier k times (in our case, 10), using different mixtures of test and training data, and then averaging the results. Here's how the results break down across the entire 100,000-record example set:
+We're going to use a technique called [k-fold cross-validation](http://en.wikipedia.org/wiki/Cross-validation_\(statistics\)#K-fold_cross-validation) to see how our classifiers perform across different subsets of our data. Think of it as testing each classifier k times (in our case, 10), using different mixtures of test and training data, and then averaging the results. Here's how the results break down across the entire 100,000-record example set:
 
 <table>
   <tr>
