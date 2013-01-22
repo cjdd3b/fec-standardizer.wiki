@@ -104,7 +104,7 @@ Most of the classifiers built into scikit-learn, including the Random Forest we'
     <th>F1</th>
   </tr>
   <tr>
-    <th>>= 0.9</th>
+    <th>0.9 or higher</th>
     <th>361,708</th>
     <th>0.98</th>
     <th>0.99</th>
@@ -125,7 +125,7 @@ Most of the classifiers built into scikit-learn, including the Random Forest we'
     <th>F1</th>
   </tr>
   <tr>
-    <th>< 0.7</th>
+    <th>Lower than 0.7</th>
     <th>1,934</th>
     <th>0.7</th>
     <th>0.49</th>
