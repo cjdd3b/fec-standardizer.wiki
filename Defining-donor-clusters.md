@@ -17,14 +17,21 @@ Remember that we first divided up our dataset into chunks by last name. Then we 
 In pseudocode, the process looks like this:
 
 ```
-For each last name group:
+for each last name group:
     create a new network graph
     for each matching pair in the last name group:
         add an edge to the graph
 
-    c = get_connected_clusters_from_graph
+    c = get_connected_clusters_from_graph()
+
     for each cluster in c:
         for each contribution in the cluster:
             d = some donor ID we create, based on cluster number and donor name
             assign the donor ID to the contribution and save
 ```
+
+That process, which is pretty well documented in the `assign_clusters()` function [here](https://github.com/cjdd3b/fec-standardizer/blob/master/campfin/bin/assign_matches.py), will assign a donor ID (in this case, a hash) to every contribution in the dataset. Contributions from what appear to be the same donor will have the same IDs. Donors that only appear once aren't handled by this step, but we pick them up later by assigning their IDs in [one fell swoop](https://github.com/cjdd3b/fec-standardizer/blob/master/campfin/bin/assign_matches.py#L78-L84).
+
+In other words, when this step is finished, we're done! Now let's see how we did.
+
+## Evaluating the errors
