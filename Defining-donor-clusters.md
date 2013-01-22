@@ -38,6 +38,4 @@ Good news! Once this step is finished, **we're done**! Now let's see how we did.
 
 **Relevant code**: [tests/match_tests.py](https://github.com/cjdd3b/fec-standardizer/blob/master/campfin/bin/match_tests.py)
 
-We know from our earlier tests that our Random Forest classifier has a precision, recall and F1 of 0.96 when identifying contributions from matching donors. But how does that translate to our final dataset?
-
-In the test run I did for this write-up, which uses a random slice of 10,000 records as training examples, here's how the final results looked.
+We know from our earlier tests that our Random Forest classifier has a precision, recall and F1 of 0.96 when identifying contributions from matching donors. But how does that translate to our final dataset? In the test run I did for this write-up, which uses a random slice of 10,000 records as training examples, here's how the final results looked.
