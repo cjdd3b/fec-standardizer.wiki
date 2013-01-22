@@ -1,4 +1,4 @@
-At the end of the day, our process did a pretty decent job coming up with results that matched CRPs -- even in some cases finding some things that the CRP data got wrong. But the question still remains: So what? What good does it do to work with campaign data at the donor level as opposed to the contribution level?
+At the end of the day, our process did a pretty decent job coming up with results that matched CRPs -- even in some cases finding some things that the CRP data got wrong. But the question still remains: So what? What good does it do to work with campaign data at the donor level as opposed to the contribution level? Is it really worth all the trouble?
 
 Here are a few examples of applications that might derive from this process at the local, state and federal levels.
 
