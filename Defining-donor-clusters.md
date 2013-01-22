@@ -32,6 +32,6 @@ for each last name group:
 
 That process, which is pretty well documented in the `assign_clusters()` function [here](https://github.com/cjdd3b/fec-standardizer/blob/master/campfin/bin/assign_matches.py), will assign a donor ID (in this case, a hash) to every contribution in the dataset. Contributions from what appear to be the same donor will have the same IDs. Donors that only appear once aren't handled by this step, but we pick them up later by assigning their IDs in [one fell swoop](https://github.com/cjdd3b/fec-standardizer/blob/master/campfin/bin/assign_matches.py#L78-L84).
 
-Good news! Once this step is finished, we're done! Now let's see how we did.
+Good news! Once this step is finished, **we're done**! Now let's see how we did.
 
 ## Evaluating the errors
