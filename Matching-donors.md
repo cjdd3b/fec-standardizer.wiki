@@ -104,32 +104,32 @@ Most of the classifiers built into scikit-learn, including the Random Forest we'
     <th>F1</th>
   </tr>
   <tr>
-    <th>0.9 or higher</th>
-    <th>361,708</th>
-    <th>0.98</th>
-    <th>0.99</th>
-    <th>0.98</th>
+    <td>0.9 or higher</td>
+    <td>361,708</td>
+    <td>0.98</td>
+    <td>0.99</td>
+    <td>0.98</td>
   </tr>
   <tr>
-    <th>0.8 - 0.9</th>
-    <th>2,813</th>
-    <th>0.84</th>
-    <th>0.86</th>
-    <th>0.85</th>
+    <td>0.8 - 0.9</td>
+    <td>2,813</td>
+    <td>0.84</td>
+    <td>0.86</td>
+    <td>0.85</td>
   </tr>
   <tr>
-    <th>0.7 - 0.8</th>
-    <th>1,407</th>
-    <th>0.81</th>
-    <th>0.73</th>
-    <th>0.77</th>
+    <td>0.7 - 0.8</td>
+    <td>1,407</td>
+    <td>0.81</td>
+    <td>0.73</td>
+    <td>0.77</td>
   </tr>
   <tr>
-    <th>Lower than 0.7</th>
-    <th>1,934</th>
-    <th>0.7</th>
-    <th>0.49</th>
-    <th>0.58</th>
+    <td>Lower than 0.7</td>
+    <td>1,934</td>
+    <td>0.7</td>
+    <td>0.49</td>
+    <td>0.58</td>
   </tr>
 </table>
 
