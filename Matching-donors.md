@@ -81,9 +81,9 @@ Going forward, we'll be using the Random Forest classifier to find our matching 
 
 ## Understanding the feature space
 
-Now that we've chosen our classifier, we could, if we wanted to, go back and refine our process a little bit. In testing, we used all of the 15 features we developed to train and test our decision tree -- and it did pretty well. But some features are more useful than others.
+**Relevant code**: [tests/classifier_diagnostics.py](https://github.com/cjdd3b/fec-standardizer/blob/master/campfin/tests/classifier_diagnostics.py)
 
-Like most of scikit-learn's classifiers, our decision tree has a built-in ability to compute the importance of input features, which lets us make some judgments about which ones to leave in and which ones to take out. Here's how the features look in our existing model:
+Now that we've chosen our classifier, it helps to have some insight on how it interprets our data. A good place to start is understanding which features are the most useful for a given classification task. Like most of scikit-learn's classifiers, our Random Forest has a built-in ability to compute the importance of input features. Let's take a look:
 
 ![Feature importances](https://f.cloud.github.com/assets/947791/70151/e94b3196-5f83-11e2-8f5e-c347ed7713c2.png)
 
