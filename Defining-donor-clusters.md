@@ -44,7 +44,7 @@ There were 100,000 records in the entire dataset. Of those, 423 couldn't be prop
 
 An informal review of the errors reveals a few interesting insights about what the classifier consistently gets right and wrong:
 
-- Many of the so-called "false positives" actually appear to be correct matches, implying that the classifier is catching some things CRP's system didn't.
+- Many of the so-called "false positives" actually appear to be correct matches, implying that the Random Forest is catching some things CRP's system didn't.
 
 
 
