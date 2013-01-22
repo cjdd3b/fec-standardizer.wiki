@@ -99,8 +99,10 @@ In the test batch of data we've been working with, our classifier comes back wit
 
 Just to continue the point a little further, results in which the classifier is at least 90 percent confident compose about 98.3 percent of our dataset. The other 1.7 percent -- or about 6,500 records -- is small enough that manual review would be totally doable. One disadvantage of the decision tree approach is that the probabilities it returns aren't very granular, so it's harder to segment things in a way that's useful. But still, a little probability is better than total certainty.
 
-## Reviewing the classifier's mistakes
+## Turning matches into donors
 
-So now the classifier has run through our nearly 400,000 potential matches and made a determination about each one: whether it matches CRP's results or it doesn't, and with what certainty. Just like human beings, however, it isn't perfect. So the next step is to look at where the classifier and CRP's results differ, so we can gain some stronger intuition about where it's going wrong.
+So now the classifier has run through our nearly 400,000 potential matches and made a determination about each one: whether it matches CRP's results or it doesn't, and with what certainty. In other words, we now have a graph that looks like this for every single last name group in our dataset:
 
-Remember that the classifier's judgment matches CRP's with an F1 score of 97 percent, which is pretty damn good. That means there are only about 12,000 cases where the two judgments don't line up. Looking at a random sample of XXX records from that subset, these are the types of errors that come up most often:
+![Group with links](https://f.cloud.github.com/assets/947791/87141/3a01b164-64b6-11e2-82b0-69a8d14e3866.png)
+
+The next step, which we'll look at in the next section, is to find clusters of linked nodes and label them as a single donor.
