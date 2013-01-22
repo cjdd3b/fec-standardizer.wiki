@@ -1,5 +1,23 @@
 In the [last section](https://github.com/cjdd3b/fec-standardizer/wiki/Preprocessing), we explained how we preprocessed the data -- breaking down the problem space, extracting features, and setting things up to find similar donors using a graph-based approach. This section will talk about the next step: using a simple decision tree classifier to define the edges in our graph so we can cluster them later.
 
+## A quick review of our approach
+
+Now is a good time to review that our approach to finding similar donors basically follows a three-step process:
+
+- Break our universe of campaign contributions into small groups that are likely to contain donations from the same people (in our example, we split them based on last names).
+- Compare all pairs of donations in each of those groups against each other and link them together if they appear to come from the same person.
+- Linked contributions within a single group should then represent the same donor. So our last step is to find clusters of linked contributions and assign them a unique donor ID.
+
+This section focuses on the second step in that workflow: Looking at each of the contribution pairs within the groups we created in the last section and determining whether they are indeed from the same person. In visual terms, pretend each of the groups we created in the last step looks like this:
+
+IMAGE
+
+What we're doing here is linking together individual donations if they look like they're from the same person, like this:
+
+IMAGE
+
+And the way we'll do that is by using simple machine learning.
+
 ## Choosing a classifier
 
 For this project, all of our machine learning muscle is coming from scikit-learn -- a great Python library that saves us from having to implement any significant machine learning algorithms ourselves. It comes with all sorts of [supervised learning algorithms](http://scikit-learn.org/stable/supervised_learning.html), which means our job is to figure out which one is best for the task.
