@@ -10,8 +10,21 @@ Visually, the plan now is to take our connected contributions and turn them into
 
 In graph theory terms, what we're trying to do is find <a href="http://en.wikipedia.org/wiki/Connected_component_(graph_theory)">connected components</a>. Fortunately, doing so is a pretty trivial process. As the Wikipedia page notes, finding connected components algorithmically can be done in linear time -- in other words, blazing fast. To pull that off, we're going to take advantage of Python's [NetworkX](http://networkx.github.com/) library, which contains a ton of useful features for analyzing graphs.
 
-The code in question is really only [one line long](https://github.com/cjdd3b/fec-standardizer/blob/master/campfin/bin/assign_matches.py#L74), but it follows a process that bears a little explanation.
+The code in question is really only [one line long](https://github.com/cjdd3b/fec-standardizer/blob/master/campfin/bin/assign_matches.py#L69), but it follows a process that bears a little explanation.
 
 Remember that we first divided up our dataset into chunks by last name. Then we iterated, pairwise, through each of the contributions those chunks and used a Random Forest to determine whether they were given by the same person -- effectively drawing those edges you see in the graph above. Now that we've got some edges connecting our nodes, we're to loop through each of those clusters again and find the connected components.
 
-In pseudocode, the process looks like this: 
+In pseudocode, the process looks like this:
+
+```
+For each last name group:
+    create a new network graph
+    for each matching pair in the last name group:
+        add an edge to the graph
+
+    c = get_connected_clusters_from_graph
+    for each cluster in c:
+        for each contribution in the cluster:
+            d = some donor ID we create, based on cluster number and donor name
+            assign the donor ID to the contribution and save
+```
