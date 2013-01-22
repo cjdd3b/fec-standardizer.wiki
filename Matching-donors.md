@@ -40,37 +40,37 @@ We're going to use a technique called <a href="http://en.wikipedia.org/wiki/Cros
   </tr>
   <tr>
     <th>Decision Tree</th>
-    <td>0.96</td>
-    <td>0.97</td>
-    <td>0.97</td>
+    <td>0.95</td>
+    <td>0.95</td>
+    <td>0.95</td>
     <td></td>
   </tr>
   <tr>
     <th>Logistic Regression</th>
-    <td>0.95</td>
-    <td>0.97</td>
     <td>0.96</td>
+    <td>0.95</td>
+    <td>0.95</td>
     <td>Using L2 regularization</td>
   </tr>
   <tr>
     <th>Gaussian Naive Bayes</th>
-    <td>0.94</td>
+    <td>0.87</td>
     <td>0.98</td>
-    <td>0.96</td>
+    <td>0.92</td>
     <td></td>
   </tr>
   <tr>
     <th>Support Vector Machine</th>
-    <td>0.95</td>
+    <td>0.94</td>
     <td>0.96</td>
     <td>0.95</td>
     <td>Only tested on a 20,000-record set because of scaling issues</td>
   </tr>
   <tr>
     <th>Random Forest</th>
-    <td>0.97</td>
-    <td>0.92</td>
-    <td>0.94</td>
+    <td>0.96</td>
+    <td>0.96</td>
+    <td>0.96</td>
     <td></td>
   </tr>
 </table>
