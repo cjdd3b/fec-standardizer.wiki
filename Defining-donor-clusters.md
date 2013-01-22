@@ -5,3 +5,9 @@ Visually, the plan now is to take our connected contributions and turn them into
 ![Linked contributions](https://f.cloud.github.com/assets/947791/87531/8e179fba-64c6-11e2-951b-0a4513d7b2cf.png)
 
 ## Finding connected components
+
+In graph theory terms, the name for what we're trying to do is find [connected components](http://en.wikipedia.org/wiki/Connected_component_(graph_theory)). Fortunately, doing so is a pretty trivial process, both in terms of the algorithms and code involved.
+
+As the Wikipedia page notes, finding connected components algorithmically can be done in linear time -- in other words, blazing fast. To pull that off, we're going to take advantage of Python's [NetworkX](http://networkx.github.com/) library, which contains a ton of useful features for analyzing graphs.
+
+The code in question is really only [one line long](https://github.com/cjdd3b/fec-standardizer/blob/master/campfin/bin/assign_matches.py#L74), but it follows a process that bears a little explanation.
