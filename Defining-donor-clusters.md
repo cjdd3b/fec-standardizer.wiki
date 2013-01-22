@@ -42,7 +42,7 @@ We know from our earlier tests that our Random Forest classifier has a precision
 
 There were 100,000 records in the entire dataset. Of those, 423 couldn't be properly tested because of missing data or inconsistencies. Within the remaining 99,577, the classifier came back with 1,188 potential false positives and 1,343 potential false negatives. On its face, the error rate looks like it would be about 2.5 percent, but it's probably a bit less than that. The query for false negatives in particular surfaces every record that is identified under one ID by CRP and multiple IDs by the Random Forest. That means some of what it's returning are actually correct examples, so the real mismatch rate is probably a bit closer to 2 percent. That's a bit better than, but still consistent with, the performance we saw in our classifier tests.
 
-A quick and informal review of the errors reveals a few interesting insights about what the classifier consistently gets right and wrong:
+An informal review of the errors reveals a few interesting insights about what the classifier consistently gets right and wrong:
 
 - Many of the so-called "false positives" actually appear to be correct matches, implying that the classifier is catching some things CRP's system didn't.
 
