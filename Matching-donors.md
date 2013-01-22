@@ -95,9 +95,43 @@ On top of being interesting, this knowledge can help guide some of our decision-
 
 Most of the classifiers built into scikit-learn, including the Random Forest we're using, have the ability to return their classification results with some sort of probability attached. In other words, instead of saying two contributions are from the same donor, they can say the classifier is 90 percent confident that's the case. This is a hugely powerful tool for us because it allows us to handle different batches of results in different ways, depending on the classifier's certainty.
 
-In the test batch of data we've been working with, our classifier comes back with the exact same answer as CRP about 99 percent of the time when its certainty is at least 0.9 -- almost a perfect match. And as you'll see later, in many of the instances where the classifier differs from CRP, the classifier is actually right. Below the 0.9 threshold, the number of results that don't match jumps to above 18 percent. In other words, we might feel comfortable taking the classifier at its word when it's almost positive, but if it's having some doubts we might want to review those answers by hand.
-
-Just to continue the point a little further, results in which the classifier is at least 90 percent confident compose about 98.3 percent of our dataset. The other 1.7 percent -- or about 6,500 records -- is small enough that manual review would be totally doable. One disadvantage of the decision tree approach is that the probabilities it returns aren't very granular, so it's harder to segment things in a way that's useful. But still, a little probability is better than total certainty.
+<table>
+  <tr>
+    <th>Confidence</th>
+    <th>Total observations</th>
+    <th>Precision</th>
+    <th>Recall</th>
+    <th>F1</th>
+  </tr>
+  <tr>
+    <th>>= 0.9</th>
+    <th>361,708</th>
+    <th>0.98</th>
+    <th>0.99</th>
+    <th>F1</th>
+  </tr>
+  <tr>
+    <th>0.8 - 0.9</th>
+    <th>2,813</th>
+    <th>0.84</th>
+    <th>0.86</th>
+    <th>F1</th>
+  </tr>
+  <tr>
+    <th>0.7 - 0.8</th>
+    <th>1,407</th>
+    <th>0.81</th>
+    <th>0.73</th>
+    <th>F1</th>
+  </tr>
+  <tr>
+    <th>< 0.7</th>
+    <th>1,934</th>
+    <th>0.7</th>
+    <th>0.49</th>
+    <th>F1</th>
+  </tr>
+</table>
 
 ## Turning matches into donors
 
