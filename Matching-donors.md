@@ -71,7 +71,7 @@ Our job in this test is to see how often our classifier makes the same judgments
     <td>0.96</td>
     <td>0.96</td>
     <td>0.96</td>
-    <td>Using just 10 estimators for speed purposes. In this case, nore estimators have little effect.</td>
+    <td>Using just 10 estimators for speed purposes. In this case, it turns out that more estimators have little effect.</td>
   </tr>
 </table>
 
