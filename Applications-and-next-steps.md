@@ -14,9 +14,15 @@ But that still leaves a bigger question: What's the point of standardizing this 
 
 - Another proposed using statistical techniques to detect phenomena like Astroturfing. Almost all of them require being able to look at a donor's history within, and even beyond, a single election cycle to be effective.
 
+The common denominator among all of them is that they required a donor-level view of the data. But even beyond that, BLAH.
 
+- Rainmaker
+- Multi-year donor checks
+- Donors that work in concert
 
-## Improving accuracy
+DONE RIGHT, ENABLE NEW ANALYSES, VISUALIZATIONS AND STORIES NEVER BEFORE POSSIBLE.
+
+## Next steps
 
 - Check bias vs. variance and recommend accordingly
 - Better features, particularly ZIP code distance
