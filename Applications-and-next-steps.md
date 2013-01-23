@@ -16,16 +16,16 @@ But that still leaves a bigger question: What's the point of standardizing this 
 
 Common among all of those ideas is the seemingly obvious notion that political influence is accrued by individuals and institutions -- not contributions. Unless we have a clear picture of what people and groups are doing, how their behavior changes, and what they get in return, the tracking of money's relationship to politics loses a lot of its power.
 
-Done right, looking at patterns and 
-
-DONE RIGHT, ENABLE NEW ANALYSES, VISUALIZATIONS AND STORIES NEVER BEFORE POSSIBLE.
+Done right, being able to standardize donors properly opens up opportunities to enable new analyses, build new visualizations and surface trends that would be impossible with simple contribution-level data alone.
 
 ## Next steps
 
-- Check bias vs. variance and recommend accordingly
-- Better features, particularly ZIP code distance
-- Review training data. Some CRP stuff is wrong.
-- Name parser improvements: nicknames; Jrs and Srs are screwing up in some places
-- Zero padding on ZIPs
+I think this was a pretty successful first attempt at automated donor standardization, but obviously no workflow is perfect -- particularly when it's making judgments based on data that can be flawed or incomplete. The next step for me is to clean up a few things around the edges to see if I can bump up the system's performance another point or so.
+
+At a basic level, there are some easy preprocessing steps that should eliminate some of the more basic mistakes our classifier is making: deal with zero-padding on ZIP codes, for example, and improving aspects of the name parser we're using, such as nicknames and certain suffix placements. Knowing now that the CRP data we've been using to train our model contains a few errors of its own, a thorough review of the training data could also be useful.
+
+On the machine learning front, an analysis of [bias vs. variance](http://astroml.github.com/sklearn_tutorial/practical.html#learning-curves) in the model might also be helpful, although Random Forests are in some ways designed to prevent over and under fitting. A closer look at optimal feature combinations might also be interesting.
+
+And finally, the big next step is to generalize this method to work with any campaign finance data 
 
 That's all for now! Further work I do to generalize this method will be made available here on Github. In the mean time, if you have any thoughts or questions, I'm at chase.davis@gmail.com.
