@@ -6,13 +6,13 @@ Of course it is! Here are a few examples of applications that might derive from 
 
 Recall that part of the motivation behind this project was to generalize the standardization of donor names across campaign finance datasets. The main fields in most campaign finance datasets -- local, state or federal -- look pretty much the same: donor name, recipient name, some location information, and often some info about occupation and employer. CRP does a great job cleaning up this data on the national level, and the National Institute for Money in State Politics does something similar for the states, but neither of them are going to be able to standardize your local city council's campaign finance records on demand. So there's one application right there.
 
-But that still leaves a bigger question: What's the point of standardizing this stuff at all?
+But that still leaves a bigger question: What's the point of standardizing this stuff at all? Some of the most instructive and inspirational ideas I've heard along these lines came with a data mining contest we ran late last year. I was with the [Center for Investigative Reporting](http://www.cironline.org) at the time, and we teamed up with [IRE](http://www.ire.org) to co-host the contest with [Kaggle](http://www.kaggle.com). The point was for data scientists and other non-journalist experts to look at a set of federal campaign finance data and see what kinds of cool analyses might be performed that reporters might not think of. You can see most of the entries [here](http://www.kaggle.com/c/cir-prospect), but here are a few that stood out:
 
-Late last year, when I was with the [Center for Investigative Reporting](http://www.cironline.org), we teamed up with [IRE](http://www.ire.org) to co-host a data-mining contest with [Kaggle](http://www.kaggle.com). The point of the contest was for data scientists and other non-journalist data experts to look at a set of federal campaign finance data and see what kinds of cool analyses might be performed that reporters might not think of. You can see most of the entries [here](http://www.kaggle.com/c/cir-prospect).
+- The [winning entry](http://www.kaggle.com/c/cir-prospect/prospector#190), by Australia's own Nathaniel Ramm, proposed a tool called a behavior stability index for tracking whether and when a particular donor's giving patterns change over time -- a decidedly donor-centric application.
 
-The [winning entry](http://www.kaggle.com/c/cir-prospect/prospector#190), by Australia's own Nathaniel Ramm, proposed a tool called a behavior stability index for tracking whether and when a particular donor's giving patterns change over time -- a decidedly donor-centric application.
+- Another entries proposed linking donors with things like Wikipedia pages to add useful metadata.
 
-Other entries proposed linking donors with things like Wikipedia pages to add useful metadata. Another proposed using statistical techniques to detect phenomena like Astroturfing. Almost all of them require being able to look at a donor's history within, and even beyond, a single election cycle to be effective.
+- Another proposed using statistical techniques to detect phenomena like Astroturfing. Almost all of them require being able to look at a donor's history within, and even beyond, a single election cycle to be effective.
 
 
 
