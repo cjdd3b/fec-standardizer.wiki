@@ -24,7 +24,7 @@ I think this was a pretty successful first attempt at automated donor standardiz
 
 At a basic level, there are some easy preprocessing steps that should eliminate some of the more basic mistakes our classifier is making: deal with zero-padding on ZIP codes, for example, and improving aspects of the name parser we're using, such as nicknames and certain suffix placements. Knowing now that the CRP data we've been using to train our model contains a few errors of its own, a thorough review of the training data could also be useful.
 
-On the machine learning front, an analysis of [bias vs. variance](http://astroml.github.com/sklearn_tutorial/practical.html#learning-curves) in the model might also be helpful, although Random Forests are in some ways designed to prevent over and under fitting. A closer look at optimal feature combinations might also be interesting.
+On the machine learning front, an analysis of [bias vs. variance](http://astroml.github.com/sklearn_tutorial/practical.html#learning-curves) in the model might also be helpful, although Random Forests are designed to prevent over and under fitting. A closer look at optimal feature combinations might also be interesting.
 
 And finally, the big next step is to generalize this method to work with any campaign finance data 
 
