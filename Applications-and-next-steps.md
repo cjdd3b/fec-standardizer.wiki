@@ -10,9 +10,9 @@ But that still leaves a bigger question: What's the point of standardizing this 
 
 - The [winning entry](http://www.kaggle.com/c/cir-prospect/prospector#190), by Australia's own Nathaniel Ramm, proposed a tool called a behavior stability index for tracking whether and when a particular donor's giving patterns change over time.
 
-- Another entry proposed linking donors with Wikipedia pages to add useful metadata.
+- [Another entry](http://www.kaggle.com/c/cir-prospect/prospector#203) proposed linking donors with Wikipedia pages to enrich donor information with useful metadata. The entry also proposed looking at networks and communities of donors, which could reveal interesting patterns.
 
-- Another proposed using statistical techniques to detect phenomena like Astroturfing. Almost all of them require being able to look at a donor's history within, and even beyond, a single election cycle to be effective.
+- Another proposed using statistical techniques to [detect donor coordination](http://www.kaggle.com/c/cir-prospect/prospector#196). Although the method was proposed to find illegal coordination between candidates and Super PACs, it could also be adapted to reveal donors who tend to work together, which could lead to new and interesting stories.
 
 Common among all of them is the need to look at data from a donor-centric perspective. But even beyond that, BLAH.
 
