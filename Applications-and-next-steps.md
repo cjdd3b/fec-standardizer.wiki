@@ -26,6 +26,6 @@ At a basic level, there are some easy preprocessing steps that should eliminate 
 
 On the machine learning front, an analysis of [bias vs. variance](http://astroml.github.com/sklearn_tutorial/practical.html#learning-curves) in the model might also be helpful, although Random Forests are designed to prevent over and under fitting. A closer look at optimal feature combinations might also be interesting.
 
-And finally, the big next step is to generalize this method to work with any campaign finance data 
+And finally, the big next step is to generalize this method to work with any campaign finance dataset -- federal, state or local. In the short term that should just be a matter of tweaking this process and building an interface for tasks like data uploads, building training sets, and reviewing matches.
 
-That's all for now! Further work I do to generalize this method will be made available here on Github. In the mean time, if you have any thoughts or questions, I'm at chase.davis@gmail.com.
+That's all for now! I'll continue to post updates to Github as I refine the process. In the mean time, if anyone has any thoughts or questions, I'm at chase.davis@gmail.com.
