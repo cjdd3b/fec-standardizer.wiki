@@ -1,4 +1,4 @@
-At the end of the day, our process did a pretty decent job coming up with results that matched CRPs -- even in some cases finding things that the CRP data got wrong. But the question still remains: So what? What good does it do to work with campaign data at the donor level as opposed to the contribution level? Is it really worth all the trouble?
+At the end of the day, our process did a pretty decent job coming up with results that matched CRPs -- even sometimes finding things that the CRP data got wrong. But the question still remains: So what? What good does it do to work with campaign data at the donor level as opposed to the contribution level? Is it really worth all the trouble?
 
 Of course it is! Here are a few examples of applications that might derive from this process at the local, state and federal levels.
 
@@ -14,11 +14,9 @@ But that still leaves a bigger question: What's the point of standardizing this 
 
 - Another proposed using statistical techniques to [detect donor coordination](http://www.kaggle.com/c/cir-prospect/prospector#196). Although the method was proposed to find illegal coordination between candidates and Super PACs, it could also be adapted to reveal donors who tend to work together, which could lead to new and interesting stories.
 
-Common among all of them is the need to look at data from a donor-centric perspective. But even beyond that, BLAH.
+Common among all of those ideas is the seemingly obvious notion that political influence is accrued by individuals and institutions -- not contributions. Unless we have a clear picture of what people and groups are doing, how their behavior changes, and what they get in return, the tracking of money's relationship to politics loses a lot of its power.
 
-- Rainmaker
-- Multi-year donor checks
-- Donors that work in concert
+Done right, looking at patterns and 
 
 DONE RIGHT, ENABLE NEW ANALYSES, VISUALIZATIONS AND STORIES NEVER BEFORE POSSIBLE.
 
@@ -30,6 +28,4 @@ DONE RIGHT, ENABLE NEW ANALYSES, VISUALIZATIONS AND STORIES NEVER BEFORE POSSIBL
 - Name parser improvements: nicknames; Jrs and Srs are screwing up in some places
 - Zero padding on ZIPs
 
-## Wrapping up
-
-That's all for now! Further work I do to generalize this method will be made available here on Github. In the mean time, if you have any thoughts or questions, I'm at chase.davis@gmail.com. Thanks for reading!
+That's all for now! Further work I do to generalize this method will be made available here on Github. In the mean time, if you have any thoughts or questions, I'm at chase.davis@gmail.com.
