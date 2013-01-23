@@ -29,3 +29,9 @@ DONE RIGHT, ENABLE NEW ANALYSES, VISUALIZATIONS AND STORIES NEVER BEFORE POSSIBL
 - Review training data. Some CRP stuff is wrong.
 - Name parser improvements: nicknames; Jrs and Srs are screwing up in some places
 - Zero padding on ZIPs
+
+## Wrapping up
+
+That's all for now! Further work I do to generalize this method will be made available here on Github. In the mean time, if you have any thoughts or questions, I'm at chase.davis@gmail.com.
+
+Thanks for reading!
