@@ -8,7 +8,7 @@ Recall that part of the motivation behind this project was to generalize the sta
 
 But that still leaves a bigger question: What's the point of standardizing this stuff at all?
 
-Late last year, when I was with the [Center for Investigative Reporting](http://www.cironline.org), we teamed up with [IRE](http://www.ire.org) to co-host a data-mining contest with [Kaggle](http://www.kaggle.com). The point of the contest was for data scientists and other non-journalist data experts to look at a set of federal campaign finance data and see what kinds of cool analyses could be performed. You can see most of the entrants [here](http://www.kaggle.com/c/cir-prospect).
+Late last year, when I was with the [Center for Investigative Reporting](http://www.cironline.org), we teamed up with [IRE](http://www.ire.org) to co-host a data-mining contest with [Kaggle](http://www.kaggle.com). The point of the contest was for data scientists and other non-journalist data experts to look at a set of federal campaign finance data and see what kinds of cool analyses might be performed that reporters might not think of. You can see most of the entrants [here](http://www.kaggle.com/c/cir-prospect).
 
 The winning entry
 
