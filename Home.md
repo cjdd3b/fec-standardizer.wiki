@@ -26,7 +26,7 @@ A few important points to note about the data:
 
 - As I mentioned above, I'm working with a set of 100,000 random individual contributions classified by CRP and made available through the Sunlight Foundation. The actual slice I used is available in the repo's data folder here. Different slices of that data are used for training, testing and cross-validation.
 
-- Aside from the cleaning that I describe later in this writeup, I haven't changed or manipulated the data in any way.
+- Aside from the cleaning that I describe later in this writeup, the only change I've made to the raw data is to exclude a handful of fields from the import for simplicity purposes. The data still has all fields that would be common to most campaign finance data, such as name, city, state, zip, occupation and employer. Addresses were excluded here, even though they're available in the data, because they're often not available in other campaign data and I wanted to see how the system would perform without them.
 
 ## The method
 
