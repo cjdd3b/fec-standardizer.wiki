@@ -20,8 +20,16 @@ In the end, I found that a Random Forest machine learning classifier can produce
 
 ## The data
 
+A few important points to note about the data:
+
+- First, I am only standardizing the names of individuals, not companies, PACs or other organizations. The reason for this is pretty simple: Federal and state governments often standardize organizational records to some degree on their own. For instance, federal PACs have unique IDs that make it easy to show all of the contributions coming in and out. Not so with individual donors, which are typically not standardized at all. That said, this method could also be adapted to work with organizations.
+
+- Second, the accuracy of 
+
 
 ## The method
+
+The method I use to standardize 
 
 
 ## Table of contents
