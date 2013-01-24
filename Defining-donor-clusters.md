@@ -6,7 +6,7 @@ Visually, the plan now is to take our connected contributions and turn them into
 
 ## Finding connected components
 
-**Relevant code**: [bin/assign_matches.py](https://github.com/cjdd3b/fec-standardizer/blob/master/campfin/bin/assign_matches.py)
+**Relevant code**: [bin/find_donors.py](https://github.com/cjdd3b/fec-standardizer/blob/master/campfin/bin/find_donors.py)
 
 In graph theory terms, what we're trying to do is find <a href="http://en.wikipedia.org/wiki/Connected_component_(graph_theory)">connected components</a>. Fortunately, doing so is a pretty trivial process. As the Wikipedia page notes, finding connected components algorithmically can be done in linear time -- in other words, blazing fast. To pull that off, we're going to take advantage of Python's [NetworkX](http://networkx.github.com/) library, which contains a ton of useful features for analyzing graphs.
 
