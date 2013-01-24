@@ -2,7 +2,7 @@ Before we get to the fun part of analyzing the data, we first need to prepare ou
 
 ## Importing the data
 
-**Relevant code**: [bin/import_data.py](https://github.com/cjdd3b/fec-standardizer/blob/master/campfin/bin/import_data.py)
+**Relevant code**: [bin/import.py](https://github.com/cjdd3b/fec-standardizer/blob/master/campfin/bin/import.py)
 
 The first thing we have to do is import our test data -- a random 100,000-record slice of individual donations to federal campaigns from the 2011-2012 election cycle, [as cleaned and processed by the Center for Responsive Politics](http://data.influenceexplorer.com/bulk/). Not a lot special going on with the import itself. Just a couple things worth remembering:
 
@@ -16,7 +16,7 @@ Once the data is loaded, you can think of our entire dataset as a large universe
 
 ## Breaking down the problem space
 
-**Relevant code**: [bin/extract_features.py](https://github.com/cjdd3b/fec-standardizer/blob/master/campfin/bin/extract_features.py)
+**Relevant code**: [bin/preprocess.py](https://github.com/cjdd3b/fec-standardizer/blob/master/campfin/bin/preprocess.py)
 
 As I mentioned in the previous section, the objective of our processing task is to look through each of the contributions in the dataset and connect the ones that seem to come from the same person.
 
@@ -69,7 +69,7 @@ Once the script is done running, we'll no longer be dealing with a huge universe
 
 ## Extracting features
 
-**Relevant code**: [bin/extract_features.py](https://github.com/cjdd3b/fec-standardizer/blob/master/campfin/bin/extract_features.py), [learn/features.py](https://github.com/cjdd3b/fec-standardizer/blob/master/campfin/learn/features.py)
+**Relevant code**: [bin/preprocess.py](https://github.com/cjdd3b/fec-standardizer/blob/master/campfin/bin/preprocess.py), [learn/features.py](https://github.com/cjdd3b/fec-standardizer/blob/master/campfin/learn/features.py)
 
 It's probably unfair and a little confusing to frame feature extraction as a totally different step in this workflow. It's actually [done](https://github.com/cjdd3b/fec-standardizer/blob/master/campfin/bin/extract_features.py#L86) as we're creating and assigning the groups above. But the idea of translating data into features is still conceptually important, so that's what I'll explain here.
 
