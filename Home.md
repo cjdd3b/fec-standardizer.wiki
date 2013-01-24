@@ -20,16 +20,31 @@ In the end, I found that a Random Forest machine learning classifier can produce
 
 ## The data
 
-A few important points to note about the data:
+A few important points to note about the data: 
 
-- First, I am only standardizing the names of individuals, not companies, PACs or other organizations. The reason for this is pretty simple: Federal and state governments often standardize organizational records to some degree on their own. For instance, federal PACs have unique IDs that make it easy to show all of the contributions coming in and out. Not so with individual donors, which are typically not standardized at all. That said, this method could also be adapted to work with organizations.
+- I am only standardizing the names of individuals, not companies, PACs or other organizations. The reason for this is pretty simple: Federal and state governments often standardize organizational records to some degree on their own. For instance, federal PACs have unique IDs that make it easy to show all of the contributions coming in and out. Not so with individual donors, which are typically not standardized at all. That said, this method could also be adapted to work with organizations.
 
-- Second, the accuracy of 
+- As I mentioned above, I'm working with a set of 100,000 random individual contributions classified by CRP and made available through the Sunlight Foundation. The actual slice I used is available in the repo's data folder here. Different slices of that data are used for training, testing and cross-validation.
 
+- Aside from the cleaning that I describe later in this writeup, I haven't changed or manipulated the data in any way.
 
 ## The method
 
-The method I use to standardize 
+The intuition of the method we're going to use follows four simple steps:
 
+- First, preprocess the data. Split donor names into first, middle and last; make all strings either all lowercase or uppercase; and add a few fields we'll need for testing later.
+
+- Second, break our universe of 100,000 campaign contributions into smaller chunks that can be processed more quickly and efficiently.
+
+- Third, use machine learning to run pairwise comparisons of individual donations to determine whether they are from the same person. If they are, link them together into miniature graphs.
+
+- And finally, find all of the graphs of multiple connected donations and assign them a unique donor ID.
+
+You'll see how each of these steps works in painstaking detail later in this writeup.
 
 ## Table of contents
+
+- [Preprocessing](https://github.com/cjdd3b/fec-standardizer/wiki/Preprocessing)
+- [Matching and classifying donors](https://github.com/cjdd3b/fec-standardizer/wiki/Matching-donors)
+- [Defining donor clusters](https://github.com/cjdd3b/fec-standardizer/wiki/Defining-donor-clusters)
+- [Applications and next steps](https://github.com/cjdd3b/fec-standardizer/wiki/Applications-and-next-steps)
