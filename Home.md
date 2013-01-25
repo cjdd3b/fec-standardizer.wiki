@@ -12,7 +12,7 @@ The short answer is yes. And this writeup will show you how it's done.
 
 The purpose of this project is to see how well an entirely automated workflow can mimic the judgment of CRP's standardization of individual donors in Federal Elections Commission data from the 2011-2012 cycle.
 
-Grouping together contributions into donors is surprisingly difficult, especially given how dirty and incomplete campaign finance data tends to be. Given two people named Joe Smith who both live in New York, it's sometimes impossible to tell whether they're indeed the same person, or just two people who happen to share names. There are certain hints: They share the same ZIP code, maybe, or they list the same occupation and/or employer. But at the end of the day, standardization is a binary judgment call based on limited information -- a perfect task, in some ways, for a machine.
+Grouping together contributions into donors is surprisingly difficult, especially considering how dirty and incomplete campaign finance data tends to be. Given two contributions by Joe Smith from New York, it's sometimes impossible to tell whether they're indeed from the same person, or from two people who happen to have the same name. There are certain hints: They share the same ZIP code, maybe, or they list the same occupation and/or employer. But at the end of the day, standardization is a binary judgment call based on limited information -- a perfect task, in some ways, for a machine.
 
 This project uses a combination of machine learning and graph theory to standardize a random 100,000-record sample set of CRP data pulled from Sunlight's [Influence Explorer](http://data.influenceexplorer.com/bulk/) project. We're using CRP data because it has already been pre-standardized, so we can tell how often our classifier's judgment matches that of CRP's, which is effectively the gold standard.
 
@@ -24,13 +24,13 @@ A few important points to note about the data:
 
 - I am only standardizing the names of individuals, not companies, PACs or other organizations. The reason for this is pretty simple: Federal and state governments often standardize organizational records to some degree on their own. For instance, federal PACs have unique IDs that make it easy to show all of the contributions coming in and out. Not so with individual donors, which are typically not standardized at all. That said, this method could also be adapted to work with organizations.
 
-- As I mentioned above, I'm working with a set of 100,000 random individual contributions classified by CRP and made available through the Sunlight Foundation. The actual slice I used is available in the repo's data folder here. Different slices of that data are used for training, testing and cross-validation.
+- As I mentioned above, I'm working with a set of 100,000 random individual contributions classified by CRP and made available through the Sunlight Foundation. The actual slice I used is available in the repo's data folder. Different slices of that data are used for training, testing and cross-validation.
 
-- Aside from the cleaning that I describe later in this writeup, the only change I've made to the raw data is to exclude a handful of fields from the import for simplicity purposes. The data still has all fields that would be common to most campaign finance data, such as name, city, state, zip, occupation and employer. Addresses were excluded here, even though they're available in the data, because they're often not available in other campaign data and I wanted to see how the system would perform without them.
+- Aside from the cleaning that I describe later in this writeup, the only change I've made to the raw data is to exclude a handful of fields from the import for simplicity purposes. The imported data still has all fields that would be common to most campaign finance data, such as name, city, state, zip, occupation and employer. Addresses were excluded here, even though they're available in the data, because they're often not available in other campaign data and I wanted to see how the system would perform without them.
 
 ## The method
 
-The intuition of the method we're going to use follows four simple steps:
+The intuition of the method I use follows four distinct steps:
 
 - First, preprocess the data. Split donor names into first, middle and last; make all strings either all lowercase or uppercase; and add a few fields we'll need for testing later.
 
@@ -40,9 +40,9 @@ The intuition of the method we're going to use follows four simple steps:
 
 - And finally, find all of the graphs of multiple connected donations and assign them a unique donor ID.
 
-You'll see how each of these steps works in painstaking detail later in this writeup.
-
 ## Table of contents
+
+I've written detailed instructions about how each of those steps works in the sections below. Feel free to dig in:
 
 - [Preprocessing](https://github.com/cjdd3b/fec-standardizer/wiki/Preprocessing)
 - [Matching and classifying donors](https://github.com/cjdd3b/fec-standardizer/wiki/Matching-donors)
