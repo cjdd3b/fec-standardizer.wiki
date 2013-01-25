@@ -71,11 +71,11 @@ Once the script is done running, we'll no longer be dealing with a huge universe
 
 **Relevant code**: [bin/preprocess.py](https://github.com/cjdd3b/fec-standardizer/blob/master/campfin/bin/preprocess.py), [learn/features.py](https://github.com/cjdd3b/fec-standardizer/blob/master/campfin/learn/features.py)
 
-It's probably unfair and a little confusing to frame feature extraction as a totally different step in this workflow. It's actually [done](https://github.com/cjdd3b/fec-standardizer/blob/master/campfin/bin/extract_features.py#L86) as we're creating and assigning the groups above. But the idea of translating data into features is still conceptually important, so that's what I'll explain here.
+It's probably unfair and a little confusing to frame feature extraction as a totally different step in this workflow. It's actually [done](https://github.com/cjdd3b/fec-standardizer/blob/master/campfin/bin/preprocess.py#L144) as we're creating and assigning the groups above. But the idea of translating data into features is still conceptually important, so that's what I'll explain here.
 
-Remember that within each subset, we want to look at each pairs of donations and determine whether they came from the same person. For that we're going to enlist a machine learning classifier and ask it a simple question: Given various attributes about the two donors in this pair, are they they same person or not?
+Remember that within each subset, we want to look at each pair of donations and determine whether they came from the same person. For that we're going to enlist a machine learning classifier and ask it a simple question: Given various attributes about the two donors in this pair, are they the same person or not?
 
-Machine learning algorithms often like to live in a world of numbers, vectors and matrices. They can't just look at the string "Joe" and "Joseph" and determine how similar they are -- they need to interact with the names on their terms, which often means translating them into rows of numbers. That's exactly what our feature extraction layer is designed to do.
+Machine learning algorithms like to live in a world of numbers, vectors and matrices. They can't just look at the string "Joe" and "Joseph" and determine how similar they are -- they need to interact with the names on their terms, which means translating them into rows of numbers. That's exactly what our feature extraction layer is designed to do.
 
 The first thing we want to do is think of all the pieces of information we know about a contribution, and how we might use those to determine whether two donors are similar. Do the two contributors in the pair have the same first name? Do they have the same first name? Middle initial? How similar are their ZIP codes? Do they have similar occupations? And so on.
 
