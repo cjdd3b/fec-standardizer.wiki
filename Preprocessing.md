@@ -24,7 +24,7 @@ At this point, if we had access to a massively powerful supercomputer, we could 
 
 One approach is to break down our huge universe of campaign contributions into small groups that are likely to contain contributions from the same people. This can make a huge difference. For example, if we break down the entire dataset into 100 different subgroups, each with 1,000 contributions, the number of comparisons we'd have to run would drop from 10 billion to ((1,000 ^ 2) * 100) / 2, or 50 million -- still a huge number, but a drop of two whole orders of magnitude.
 
-Dividing up our dataset into groups is exactly what we're going to do. But the question is: What's the best way to do that? If our groups are too small and specific, they might miss potential matches. If they're too big, we're stuck dealing with precisely the same computational problems we're trying to avoid. Turns out there are a couple decent options for creating our groups, each with its own pros and cons.
+Dividing up our dataset into groups is exactly what we're going to do. But the question is: What's the best way to do it? If our groups are too small and specific, they might miss potential matches. If they're too big, we're stuck dealing with precisely the same computational problems we're trying to avoid. Turns out there are a couple decent options for creating our groups, each with its own pros and cons.
 
 The first option is the most intuitive: Group our records by donor last names. Chances are that most, if not all, of the contributions by Joe Smith would fall within the "Smith" group, right? There are 35,369 unique last name groups in our dataset, each containing an average of about 2.8 records. That ends up breaking down to about 1.8 million individual comparisons -- a whole lot fewer than the 5 billion we started with. The downside is typos: At least one "Smith" in our dataset appears as "Smtih."
 
@@ -57,11 +57,11 @@ Another technique, known as [locality-sensitive hashing](http://en.wikipedia.org
   </tr>
 </table>
 
-At the end of the day, both of these approaches end up giving us comparable performance. So owing to my bias toward keeping things simple, I'll use the last names approach for the rest of this example. 
+At the end of the day, both of these approaches end up giving us comparable performance. So owing to my bias toward keeping things simple, I'll use the last names approach for the rest of this exercise. 
 
 It's worth pointing out that we can actually reduce the potential universe of matches even further if we throw out extremely dissimilar pairs within a given last name group. It's pretty clear that Betty Smith from Utah and Joe Smith from Florida are different people, so why not just throw out that pair from the get-go?
 
-We do this by calculating the [Jaccard similarity](http://en.wikipedia.org/wiki/Jaccard_index) of the [2-shingles](http://blog.mafr.de/2011/01/06/near-duplicate-detection/) of the first name, city and state of each potential pair. If the two strings are less than 10 percent similar, chances are they'd never be a match (the `INITIAL_LIKELIHOOD` parameter at the top of our script establishes the cutoff). Our approach also has the benefit of excluding any name that only appears in the dataset once (we'll assign IDs to those later), which pares down our universe of potential matches to less than 400,000.
+We do this by calculating the [Jaccard similarity](http://en.wikipedia.org/wiki/Jaccard_index) of the [2-shingles](http://blog.mafr.de/2011/01/06/near-duplicate-detection/) of the first name, city and state of each potential pair. If the two strings are less than 10 percent similar, chances are they'd never be a match (the `INITIAL_SIM` parameter at the top of our script establishes the cutoff). Our approach also has the benefit of excluding any name that only appears in the dataset once (we'll assign IDs to those later), which pares down our universe of potential matches to less than 400,000.
 
 Once the script is done running, we'll no longer be dealing with a huge universe of campaign contributions. Instead, we'll be dealing with a bunch of smaller subsets, sort of like the image below. Now we can process those one at a time.
 
