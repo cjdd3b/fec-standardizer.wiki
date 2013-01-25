@@ -4,7 +4,7 @@ Before we get to the fun part of analyzing the data, we first need to prepare ou
 
 **Relevant code**: [bin/import.py](https://github.com/cjdd3b/fec-standardizer/blob/master/campfin/bin/import.py)
 
-The first thing we have to do is import our test data -- a random 100,000-record slice of individual donations to federal campaigns from the 2011-2012 election cycle, [as cleaned and processed by the Center for Responsive Politics](http://data.influenceexplorer.com/bulk/). Not a lot special going on with the import itself. Just a couple things worth remembering:
+The first thing we need to do is import our test data -- a random 100,000-record slice of individual donations to federal campaigns from the 2011-2012 election cycle, [as cleaned and processed by the Center for Responsive Politics](http://data.influenceexplorer.com/bulk/). Not a lot special going on with the import itself. Just a couple things worth remembering:
 
 First, I'm using Sunlight Labs' [name-cleaver project](https://github.com/sunlightlabs/name-cleaver) to parse contributor names into first, middle, last, suffix, etc. It's a great tool, but given that a huge chunk of this workflow will be based on its outpus, it should be tested thoroughly on any new input data before it is used for other applications. If it doesn't work properly, this whole workflow is screwed.
 
