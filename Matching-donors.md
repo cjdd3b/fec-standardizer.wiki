@@ -5,10 +5,10 @@ In the [last section](https://github.com/cjdd3b/fec-standardizer/wiki/Preprocess
 Now that preprocessing is done, our approach to finding similar donors follows a three-step process:
 
 - Break our universe of campaign contributions into small groups that are likely to contain donations from the same people (in our example, we split them based on last names).
-- Compare all pairs of donations in each of those groups against each other and link them together if they appear to come from the same person.
-- Linked contributions within a single group should then represent the same donor. So our last step is to find clusters of linked contributions and assign them a unique donor ID.
+- Compare all pairs of donations in each of those groups and link them together if they appear to come from the same person.
+- Linked contributions within a single group should then represent the same donor. So our last step will be to find clusters of linked contributions and assign them a unique donor ID.
 
-This section focuses on the second step in that workflow: Looking at each of the contribution pairs within the groups we created in the last section and determining whether they are indeed from the same person. In visual terms, pretend each of the groups we created in the last step looks like this:
+This section focuses on the second step: Looking at each of the contribution pairs within the groups we created in the last section and determining whether they are indeed from the same person. In visual terms, pretend each of the groups we created in the last step looks like this:
 
 ![Single group](https://f.cloud.github.com/assets/947791/87142/3a4ba97c-64b6-11e2-8840-52da8d98d1b0.png)
 
