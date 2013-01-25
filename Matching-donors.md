@@ -16,7 +16,7 @@ What we're doing in this step is linking together individual donations if they l
 
 ![Group with links](https://f.cloud.github.com/assets/947791/87141/3a01b164-64b6-11e2-82b0-69a8d14e3866.png)
 
-And the way we'll do that is by using simple machine learning.
+We'll do that by using simple machine learning.
 
 ## Choosing a classifier
 
