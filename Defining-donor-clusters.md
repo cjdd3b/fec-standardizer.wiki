@@ -12,7 +12,7 @@ In graph theory terms, what we're trying to do is find <a href="http://en.wikipe
 
 The code in question is really only [one line long](https://github.com/cjdd3b/fec-standardizer/blob/master/campfin/bin/assign_matches.py#L69), but it follows a process that bears a little explanation.
 
-Remember that we first divided up our dataset into chunks by last name. Then we iterated, pairwise, through each of the contributions those chunks and used a Random Forest to determine whether they were given by the same person -- effectively drawing those edges you see in the graph above. Now that we've got some edges connecting our nodes, we're to loop through each of those clusters again and find the connected components.
+Remember that we first divided up our dataset into chunks by last name. Then we iterated, pairwise, through each of the contributions in those chunks and used a Random Forest to determine whether they were made by the same person -- effectively drawing those edges you see in the graph above. Now that we've got some edges connecting our nodes, we're to loop through each of those clusters again and find the connected components.
 
 In pseudocode, the process looks like this:
 
@@ -30,7 +30,7 @@ for each last name group:
             assign the donor ID to the contribution and save
 ```
 
-That process, which is pretty well documented in the `assign_clusters()` function [here](https://github.com/cjdd3b/fec-standardizer/blob/master/campfin/bin/assign_matches.py), will assign a donor ID (in this case, a hash) to every contribution in the dataset. Contributions from what appear to be the same donor will have the same IDs. Donors that only appear once aren't handled by this step, but we pick them up later by assigning their IDs in [one fell swoop](https://github.com/cjdd3b/fec-standardizer/blob/master/campfin/bin/assign_matches.py#L78-L84).
+That process, which is documented in the `assign_clusters()` function [here](https://github.com/cjdd3b/fec-standardizer/blob/master/campfin/bin/find_donors.py), will assign a donor ID (in this case, a hash) to every contribution in the dataset. Contributions from what appear to be the same donor will have the same IDs. Donors that only appear once aren't handled by this step, but we pick them up later by assigning their IDs in [one fell swoop](https://github.com/cjdd3b/fec-standardizer/blob/master/campfin/bin/assign_matches.py#L137-L148).
 
 Good news! Once this step is finished, **we're done**! Now let's see how we did.
 
@@ -40,13 +40,13 @@ Good news! Once this step is finished, **we're done**! Now let's see how we did.
 
 We know from our earlier tests that our Random Forest classifier has a precision, recall and F1 of 0.96 when identifying contributions from matching donors. But how does that translate to our final dataset? In the test run I did for this write-up, which uses a random slice of 10,000 records as training examples, here's how the final results looked.
 
-There were 100,000 records in the entire dataset. Of those, 423 couldn't be properly tested because of missing data or inconsistencies. Within the remaining 99,577, the classifier came back with 1,188 potential false positives and 1,343 potential false negatives. On its face, the error rate looks like it would be about 2.5 percent, but it's probably a bit less than that. Because of the [way I'm querying out false positives and negatives](https://github.com/cjdd3b/fec-standardizer/blob/master/campfin/tests/match_tests.py#L16-L50), our error sets also include some correctly classified examples, so the real mismatch rate is probably a bit closer to 2 percent. That's a bit better than, but still consistent with, the performance we saw in our earlier tests.
+There were 100,000 records in the entire dataset. Of those, 423 couldn't be properly tested because of missing data or inconsistencies. Within the remaining 99,577, the classifier came back with 1,188 potential false positives and 1,343 potential false negatives. On its face, the error rate looks like it would be about 2.5 percent, but it's probably a bit less than that. Because of the [way I'm querying out false positives and negatives](https://github.com/cjdd3b/fec-standardizer/blob/master/campfin/tests/match_tests.py#L13-L50), our error sets also include some correctly classified examples, so the real mismatch rate is probably a bit closer to 2 percent. That's a bit better than, but still consistent with, the performance we saw in our earlier tests.
 
 An informal review of the errors reveals a few interesting insights about what the classifier consistently gets right and wrong:
 
-- It seems like most of the so-called "false positives" actually appear to be correct matches, implying that the Random Forest is catching some things CRP's system didn't. This also happens with false negatives, although less often.
+- It seems like many of the so-called "false positives" actually appear to be correct matches, implying that the Random Forest is catching some things CRP's system didn't. This also happens with false negatives, although less often.
 
-- It has some problems with suffixes like Jr. and Sr., particularly when they aren't parsed right. The [name-cleaver](https://github.com/sunlightlabs/name-cleaver) parser we used in the preprocessing phase normally does a great job, but sometimes it misparses strings like "DE CLEVA, PAUL MR SR" where the suffix (SR) comes after the prefix (MR). This was a pretty typical problem among false positives. 
+- It has some problems with suffixes like Jr. and Sr., particularly when they aren't parsed correctly. The [name-cleaver](https://github.com/sunlightlabs/name-cleaver) parser we used in the preprocessing phase normally does a great job, but sometimes it misparses strings like "DE CLEVA, PAUL MR SR" where the suffix (SR) comes after the prefix (MR). This was a pretty typical problem among false positives. 
 
 - It also occasionally groups together people who have very similar or identical names and live in the same city or ZIP code, particularly if the text describing their occupation and employer is similar as well. This doesn't seem to happen a lot, but it pops up from time to time.
 
