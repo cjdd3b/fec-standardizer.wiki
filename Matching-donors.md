@@ -2,7 +2,7 @@ In the [last section](https://github.com/cjdd3b/fec-standardizer/wiki/Preprocess
 
 ## A quick review of our approach
 
-Now is a good time to review that our approach to finding similar donors basically follows a three-step process:
+Now that preprocessing is done, our approach to finding similar donors follows a three-step process:
 
 - Break our universe of campaign contributions into small groups that are likely to contain donations from the same people (in our example, we split them based on last names).
 - Compare all pairs of donations in each of those groups against each other and link them together if they appear to come from the same person.
